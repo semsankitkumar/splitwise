@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html>
-<head><title>Opening Splitwise...</title></head>
-<body>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening Splitwise...</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
   <p id="msg">Connecting to Splitwise...</p>
   <script>
-    const user = "semsankitkumar";
     const gistId = "53858fe689bf795125defd5aa2922eb1";
-    const gistUrl = ["https:/", "https://githubusercontent.com", user, gistId, "raw", "tunnel.txt"].join("/");
-    
-    fetch(gistUrl + "?t=" + Date.now())
+    fetch("https://github.com" + gistId + "?t=" + Date.now())
       .then(r => {
-        if (!r.ok) throw new Error("Gist fetch failed: " + r.status);
-        return r.text();
+        if (!r.ok) throw new Error("GitHub API returned " + r.status);
+        return r.json();
       })
-      .then(url => {
-        const clean = url.trim();
-        if (!clean.startsWith("http")) {
-          document.getElementById("msg").innerText = "Invalid tunnel URL in Gist: " + clean;
-          return;
-        }
-        window.location.replace(clean + window.location.search);
+      .then(data => {
+        const file = data.files && data.files["tunnel.txt"];
+        if (!file || !file.content) throw new Error("tunnel.txt not found in Gist");
+        const clean = file.content.trim();
+        if (!clean.startsWith("http")) throw new Error("Invalid URL: " + clean);
+        document.getElementById("msg").innerText = "Redirecting to " + clean + "...";
+        window.location.href = clean + window.location.search;
       })
       .catch(err => {
         document.getElementById("msg").innerText = "Error: " + err.message;
