@@ -8,7 +8,10 @@
   <p id="msg">Connecting to Splitwise...</p>
   <script>
     const gistId = "53858fe689bf795125defd5aa2922eb1";
-    fetch("https://github.com" + gistId + "?t=" + Date.now())
+    const apiEndpoint = new URL(`/gists/${gistId}`, "https://github.com");
+    apiEndpoint.searchParams.set("t", Date.now());
+
+    fetch(apiEndpoint)
       .then(r => {
         if (!r.ok) throw new Error("GitHub API returned " + r.status);
         return r.json();
