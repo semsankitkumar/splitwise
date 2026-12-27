@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Opening Splitwise...</title></head>
+<body>
+  <p>Connecting to Splitwise...</p>
+  <script>
+    const user = "semsankitkumar";
+    const gistId = "53858fe689bf795125defd5aa2922eb1";
+    const gistUrl = ["https:/", "https://githubusercontent.com", user, gistId, "raw", "tunnel.txt"].join("/");
+    
+    fetch(gistUrl + "?t=" + Date.now())
+      .then(r => r.text())
+      .then(url => {
+        window.location.replace(url.trim() + window.location.search);
+      });
+  </script>
+</body>
+</html>
