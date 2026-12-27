@@ -2,16 +2,27 @@
 <html>
 <head><title>Opening Splitwise...</title></head>
 <body>
-  <p>Connecting to Splitwise...</p>
+  <p id="msg">Connecting to Splitwise...</p>
   <script>
     const user = "semsankitkumar";
     const gistId = "53858fe689bf795125defd5aa2922eb1";
     const gistUrl = ["https:/", "https://githubusercontent.com", user, gistId, "raw", "tunnel.txt"].join("/");
     
     fetch(gistUrl + "?t=" + Date.now())
-      .then(r => r.text())
+      .then(r => {
+        if (!r.ok) throw new Error("Gist fetch failed: " + r.status);
+        return r.text();
+      })
       .then(url => {
-        window.location.replace(url.trim() + window.location.search);
+        const clean = url.trim();
+        if (!clean.startsWith("http")) {
+          document.getElementById("msg").innerText = "Invalid tunnel URL in Gist: " + clean;
+          return;
+        }
+        window.location.replace(clean + window.location.search);
+      })
+      .catch(err => {
+        document.getElementById("msg").innerText = "Error: " + err.message;
       });
   </script>
 </body>
